@@ -1,0 +1,817 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>O-MAX Media — Brand Identity Kit</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --black: #080808;
+    --white: #F5F0EA;
+    --orange: #FF4D00;
+    --orange-glow: #FF6B2B;
+    --silver: #C8C8C8;
+    --dark: #111111;
+    --card: #141414;
+    --border: rgba(255,77,0,0.2);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--black);
+    color: var(--white);
+    font-family: 'DM Sans', sans-serif;
+    overflow-x: hidden;
+  }
+
+  /* ── NOISE OVERLAY ── */
+  body::before {
+    content:'';
+    position:fixed; inset:0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events:none; z-index:9999; opacity:.4;
+  }
+
+  /* ── NAVBAR ── */
+  nav {
+    position: sticky; top: 0; z-index: 100;
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 18px 48px;
+    background: rgba(8,8,8,0.85);
+    backdrop-filter: blur(16px);
+    border-bottom: 1px solid var(--border);
+  }
+  .nav-logo { font-family: 'Bebas Neue'; font-size: 22px; letter-spacing: 3px; color: var(--orange); }
+  .nav-sub { font-size: 11px; letter-spacing: 2px; color: var(--silver); text-transform: uppercase; }
+  .nav-badge {
+    font-size: 10px; letter-spacing: 2px; color: var(--orange);
+    border: 1px solid var(--border); padding: 6px 14px; text-transform: uppercase;
+    font-family: 'Syne', sans-serif; font-weight: 600;
+  }
+
+  /* ── SECTIONS ── */
+  section { padding: 100px 48px; max-width: 1200px; margin: 0 auto; }
+  .section-label {
+    font-size: 10px; letter-spacing: 4px; text-transform: uppercase;
+    color: var(--orange); font-family: 'Syne', sans-serif; font-weight: 600;
+    margin-bottom: 16px; display: flex; align-items: center; gap: 10px;
+  }
+  .section-label::after { content:''; flex:1; height:1px; background: var(--border); }
+  h2 {
+    font-family: 'Bebas Neue'; font-size: clamp(48px, 6vw, 80px);
+    line-height: 0.95; letter-spacing: 1px;
+    margin-bottom: 48px;
+  }
+  h2 span { color: var(--orange); }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh; display: flex; flex-direction: column;
+    justify-content: center; align-items: flex-start;
+    padding: 120px 48px; position: relative; overflow: hidden;
+    max-width: 100%;
+  }
+  .hero-bg-ring {
+    position: absolute; right: -200px; top: 50%;
+    transform: translateY(-50%);
+    width: 700px; height: 700px;
+    border-radius: 50%;
+    border: 1px solid rgba(255,77,0,0.1);
+    animation: ring-pulse 6s ease-in-out infinite;
+  }
+  .hero-bg-ring::before {
+    content:''; position: absolute; inset: 60px;
+    border-radius: 50%; border: 1px solid rgba(255,77,0,0.07);
+  }
+  .hero-bg-ring::after {
+    content:''; position: absolute; inset: 150px;
+    border-radius: 50%; border: 1px solid rgba(255,77,0,0.04);
+  }
+  @keyframes ring-pulse {
+    0%,100% { transform: translateY(-50%) scale(1); opacity:.6; }
+    50% { transform: translateY(-50%) scale(1.04); opacity:1; }
+  }
+
+  .hero-eyebrow {
+    font-size: 11px; letter-spacing: 5px; color: var(--orange);
+    text-transform: uppercase; font-family: 'Syne', sans-serif; font-weight: 600;
+    margin-bottom: 24px; animation: fade-up .8s ease both;
+  }
+  .hero-title {
+    font-family: 'Bebas Neue'; font-size: clamp(80px, 14vw, 200px);
+    line-height: 0.85; letter-spacing: -2px; animation: fade-up .8s .15s ease both;
+  }
+  .hero-title .o { color: var(--orange); display: inline-block; animation: o-spin 20s linear infinite; }
+  @keyframes o-spin {
+    0% { filter: drop-shadow(0 0 0px #FF4D00); }
+    50% { filter: drop-shadow(0 0 40px #FF4D00); }
+    100% { filter: drop-shadow(0 0 0px #FF4D00); }
+  }
+  .hero-title .max { color: var(--white); }
+  .hero-title .media { color: var(--silver); font-size: clamp(40px, 6vw, 90px); display: block; letter-spacing: 8px; }
+  .hero-tagline {
+    margin-top: 32px; font-size: clamp(16px,2vw,20px);
+    color: var(--silver); max-width: 520px; line-height: 1.6;
+    font-weight: 300; animation: fade-up .8s .3s ease both;
+  }
+  .hero-tagline strong { color: var(--white); font-weight: 500; }
+  .hero-cta {
+    margin-top: 48px; display: flex; gap: 16px; flex-wrap: wrap;
+    animation: fade-up .8s .45s ease both;
+  }
+  .btn-primary {
+    background: var(--orange); color: var(--black);
+    padding: 14px 32px; font-family: 'Syne', sans-serif; font-weight: 700;
+    font-size: 12px; letter-spacing: 3px; text-transform: uppercase;
+    border: none; cursor: pointer; transition: all .3s;
+    position: relative; overflow: hidden;
+  }
+  .btn-primary::after {
+    content:''; position:absolute; inset:0;
+    background: linear-gradient(135deg, rgba(255,255,255,0.2), transparent);
+    opacity:0; transition:.3s;
+  }
+  .btn-primary:hover::after { opacity:1; }
+  .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 12px 40px rgba(255,77,0,0.4); }
+  .btn-outline {
+    background: transparent; color: var(--white);
+    padding: 14px 32px; font-family: 'Syne', sans-serif; font-weight: 600;
+    font-size: 12px; letter-spacing: 3px; text-transform: uppercase;
+    border: 1px solid rgba(255,255,255,0.2); cursor: pointer; transition: all .3s;
+  }
+  .btn-outline:hover { border-color: var(--orange); color: var(--orange); }
+  @keyframes fade-up {
+    from { opacity:0; transform: translateY(30px); }
+    to   { opacity:1; transform: translateY(0); }
+  }
+
+  /* ── DIVIDER ── */
+  .divider { height: 1px; background: linear-gradient(90deg, transparent, var(--border), transparent); max-width: 1200px; margin: 0 auto; }
+
+  /* ── LOGO SECTION ── */
+  .logo-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+  .logo-card {
+    background: var(--card); border: 1px solid var(--border);
+    padding: 60px 40px; display: flex; flex-direction: column;
+    align-items: center; justify-content: center; gap: 20px;
+    transition: border-color .3s;
+  }
+  .logo-card:hover { border-color: var(--orange); }
+  .logo-card.dark { background: var(--card); }
+  .logo-card.light { background: var(--white); }
+  .logo-card.orange-bg { background: var(--orange); }
+  .logo-card.outline-bg { background: transparent; border: 1px solid rgba(255,77,0,0.3); }
+
+  /* ── SVG LOGOS ── */
+  .logo-svg { width: 220px; height: auto; }
+  .logo-mark { width: 80px; height: 80px; }
+
+  /* ── COLORS ── */
+  .colors-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 16px; }
+  .color-swatch {
+    border: 1px solid var(--border); overflow: hidden;
+    transition: transform .3s;
+  }
+  .color-swatch:hover { transform: translateY(-4px); }
+  .swatch-block { height: 140px; position: relative; }
+  .swatch-block::after {
+    content: attr(data-hex);
+    position: absolute; bottom: 12px; right: 12px;
+    font-size: 10px; letter-spacing: 2px; font-family: 'Syne', sans-serif;
+    opacity: .7;
+  }
+  .swatch-info { padding: 16px; background: var(--card); }
+  .swatch-name { font-family: 'Syne', sans-serif; font-weight: 700; font-size: 13px; }
+  .swatch-hex { font-size: 11px; color: var(--silver); letter-spacing: 1px; margin-top: 4px; }
+  .swatch-use { font-size: 10px; color: var(--silver); margin-top: 4px; opacity:.7; }
+
+  /* ── TYPOGRAPHY ── */
+  .type-sample { padding: 40px; background: var(--card); border: 1px solid var(--border); margin-bottom: 16px; }
+  .type-meta { font-size: 10px; letter-spacing: 3px; color: var(--orange); text-transform: uppercase; margin-bottom: 12px; font-family: 'Syne', sans-serif; }
+  .t-display { font-family: 'Bebas Neue'; font-size: 72px; line-height: 1; letter-spacing: 1px; }
+  .t-heading { font-family: 'Syne', sans-serif; font-size: 32px; font-weight: 800; }
+  .t-subheading { font-family: 'Syne', sans-serif; font-size: 18px; font-weight: 600; color: var(--silver); }
+  .t-body { font-family: 'DM Sans', sans-serif; font-size: 15px; line-height: 1.7; color: var(--silver); font-weight: 300; max-width: 600px; }
+  .t-label { font-family: 'Syne', sans-serif; font-size: 11px; letter-spacing: 4px; text-transform: uppercase; color: var(--orange); font-weight: 600; }
+
+  /* ── BRAND VOICE ── */
+  .voice-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px; }
+  .voice-card {
+    padding: 36px; border: 1px solid var(--border); background: var(--card);
+    position: relative; overflow: hidden; transition: border-color .3s;
+  }
+  .voice-card:hover { border-color: var(--orange); }
+  .voice-card::before {
+    content: attr(data-num);
+    position: absolute; top: -10px; right: 16px;
+    font-family: 'Bebas Neue'; font-size: 80px; color: rgba(255,77,0,0.06);
+    line-height: 1;
+  }
+  .voice-title { font-family: 'Syne', sans-serif; font-weight: 800; font-size: 18px; margin-bottom: 12px; }
+  .voice-title span { color: var(--orange); }
+  .voice-desc { font-size: 13px; color: var(--silver); line-height: 1.7; font-weight: 300; }
+  .voice-tag {
+    margin-top: 20px; display: inline-block;
+    font-size: 9px; letter-spacing: 2px; text-transform: uppercase;
+    border: 1px solid var(--border); padding: 5px 12px;
+    color: var(--orange); font-family: 'Syne', sans-serif;
+  }
+
+  /* ── TAGLINES ── */
+  .tagline-list { display: flex; flex-direction: column; gap: 16px; }
+  .tagline-item {
+    padding: 28px 36px;
+    border-left: 3px solid var(--border);
+    background: var(--card);
+    font-size: clamp(18px, 3vw, 28px);
+    font-family: 'Syne', sans-serif; font-weight: 700;
+    transition: border-color .3s;
+    cursor: default;
+  }
+  .tagline-item:hover { border-color: var(--orange); }
+  .tagline-item span { color: var(--orange); }
+  .tagline-main {
+    font-family: 'Bebas Neue'; font-size: clamp(40px, 6vw, 80px);
+    color: var(--white); border-left: 6px solid var(--orange);
+    padding: 24px 36px; background: linear-gradient(90deg, rgba(255,77,0,0.08), transparent);
+    letter-spacing: 2px;
+  }
+
+  /* ── ICON / MARK SHOWCASE ── */
+  .marks-row { display: flex; gap: 24px; flex-wrap: wrap; }
+  .mark-card {
+    flex: 1; min-width: 140px;
+    border: 1px solid var(--border); background: var(--card);
+    padding: 40px 24px; display: flex; flex-direction: column;
+    align-items: center; gap: 16px; transition: all .3s;
+  }
+  .mark-card:hover { border-color: var(--orange); transform: translateY(-4px); }
+  .mark-label { font-size: 10px; letter-spacing: 2px; text-transform: uppercase; color: var(--silver); font-family: 'Syne', sans-serif; }
+
+  /* ── SOCIAL TEMPLATE ── */
+  .social-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px; }
+  .social-post {
+    aspect-ratio: 1;
+    background: var(--card);
+    border: 1px solid var(--border);
+    position: relative; overflow: hidden;
+    display: flex; flex-direction: column;
+    justify-content: flex-end;
+    padding: 28px;
+    transition: transform .3s;
+  }
+  .social-post:hover { transform: scale(1.02); }
+  .social-post-bg {
+    position: absolute; inset: 0;
+    background: linear-gradient(135deg, var(--black) 0%, #1a0a00 100%);
+  }
+  .social-post-bg.orange { background: linear-gradient(135deg, #1a0800 0%, #FF4D00 100%); }
+  .social-post-bg.dark { background: linear-gradient(180deg, var(--card) 0%, #050505 100%); }
+  .social-post-accent {
+    position: absolute; top: 0; left: 0;
+    width: 100%; height: 3px; background: var(--orange);
+  }
+  .social-post-watermark {
+    position: absolute; top: 24px; right: 24px;
+    font-family: 'Bebas Neue'; font-size: 13px; letter-spacing: 3px;
+    color: rgba(255,255,255,0.3);
+  }
+  .social-post-content { position: relative; z-index: 1; }
+  .sp-eyebrow { font-size: 9px; letter-spacing: 3px; color: var(--orange); text-transform: uppercase; font-family: 'Syne', sans-serif; margin-bottom: 8px; }
+  .sp-headline { font-family: 'Bebas Neue'; font-size: 36px; line-height: 1; letter-spacing: 1px; }
+  .sp-body { font-size: 12px; color: var(--silver); line-height: 1.6; margin-top: 10px; font-weight: 300; }
+  .sp-logo { margin-top: 20px; display: flex; align-items: center; gap: 8px; }
+  .sp-logo-text { font-family: 'Bebas Neue'; font-size: 14px; letter-spacing: 3px; color: var(--white); }
+  .sp-logo-dot { width: 6px; height: 6px; background: var(--orange); border-radius: 50%; }
+
+  /* ── GEOMETRY ACCENTS ── */
+  .geo-line {
+    position: absolute; background: linear-gradient(90deg, var(--orange), transparent);
+    height: 1px; width: 200px;
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    border-top: 1px solid var(--border);
+    padding: 60px 48px 40px;
+    max-width: 1200px; margin: 0 auto;
+    display: flex; justify-content: space-between; align-items: flex-end;
+    flex-wrap: wrap; gap: 32px;
+  }
+  .footer-brand { font-family: 'Bebas Neue'; font-size: 36px; color: var(--orange); letter-spacing: 3px; }
+  .footer-sub { font-size: 11px; color: var(--silver); letter-spacing: 2px; text-transform: uppercase; margin-top: 6px; }
+  .footer-parent { font-size: 12px; color: var(--silver); opacity:.5; }
+  .footer-meta { font-size: 10px; color: var(--silver); opacity:.4; letter-spacing: 1px; }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 768px) {
+    nav { padding: 16px 24px; }
+    section { padding: 60px 24px; }
+    .logo-grid { grid-template-columns: 1fr; }
+    .hero { padding: 80px 24px; }
+    footer { padding: 40px 24px; }
+  }
+
+  /* ── SCROLL ANIMATIONS ── */
+  .reveal { opacity: 0; transform: translateY(24px); transition: all .7s ease; }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+</style>
+
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav>
+  <div>
+    <div class="nav-logo">O-MAX MEDIA</div>
+    <div class="nav-sub">A World Tech Innovations Company</div>
+  </div>
+  <div class="nav-badge">Brand Identity Kit</div>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-bg-ring"></div>
+  <div class="hero-eyebrow">Brand Identity System — 2025</div>
+  <div class="hero-title">
+    <span class="o">O</span><span class="max">-MAX</span>
+    <span class="media">MEDIA</span>
+  </div>
+  <div class="hero-tagline">
+    <strong>Own your narrative. Amplify your presence.</strong><br>
+    Personal branding for founders who refuse to stay invisible.
+  </div>
+  <div class="hero-cta">
+    <button class="btn-primary" onclick="document.querySelector('#logos').scrollIntoView({behavior:'smooth'})">Explore Brand Kit ↓</button>
+    <button class="btn-outline">Download Assets</button>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- BRAND STORY -->
+<section class="reveal" id="story">
+  <div class="section-label">Brand Story</div>
+  <h2>WHO WE <span>ARE</span></h2>
+  <div style="display:grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: start;">
+    <div>
+      <p style="font-size:18px; line-height:1.8; color:var(--silver); font-weight:300; margin-bottom:24px;">
+        <strong style="color:var(--white); font-weight:500;">O-MAX Media</strong> is the personal branding and social media marketing arm of 
+        <strong style="color:var(--orange);">World Tech Innovations (WTi)</strong> — a full-stack tech and R&D agency based in Vijayawada, Andhra Pradesh.
+      </p>
+      <p style="font-size:15px; line-height:1.8; color:var(--silver); font-weight:300;">
+        We exist for one reason: to turn founders into credible, visible, and sought-after voices in their industry. While WTi builds the technology that powers businesses, O-MAX builds the reputation that powers founders.
+      </p>
+    </div>
+    <div style="display:flex; flex-direction:column; gap:16px;">
+      <div style="padding:24px; border:1px solid var(--border); background:var(--card);">
+        <div style="font-family:'Bebas Neue'; font-size:40px; color:var(--orange);">O</div>
+        <div style="font-size:12px; letter-spacing:2px; color:var(--silver); text-transform:uppercase; font-family:'Syne',sans-serif; font-weight:600;">Owned Narrative</div>
+        <div style="font-size:12px; color:var(--silver); margin-top:6px; font-weight:300;">You control your story, your positioning, your legacy.</div>
+      </div>
+      <div style="padding:24px; border:1px solid var(--border); background:var(--card);">
+        <div style="font-family:'Bebas Neue'; font-size:40px; color:var(--orange);">MAX</div>
+        <div style="font-size:12px; letter-spacing:2px; color:var(--silver); text-transform:uppercase; font-family:'Syne',sans-serif; font-weight:600;">Maximum Reach</div>
+        <div style="font-size:12px; color:var(--silver); margin-top:6px; font-weight:300;">Every platform, every channel, every touchpoint — amplified.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- LOGOS -->
+<section class="reveal" id="logos">
+  <div class="section-label">Logo System</div>
+  <h2>VISUAL <span>IDENTITY</span></h2>
+  <div class="logo-grid">
+
+    <!-- Dark bg -->
+    <div class="logo-card dark">
+      <svg class="logo-svg" viewBox="0 0 320 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="40" cy="40" r="34" stroke="#FF4D00" stroke-width="6"/>
+        <circle cx="40" cy="40" r="14" fill="#FF4D00"/>
+        <text x="88" y="52" font-family="'Bebas Neue', sans-serif" font-size="52" fill="#F5F0EA" letter-spacing="2">-MAX</text>
+        <text x="88" y="72" font-family="'Syne', sans-serif" font-size="13" font-weight="600" fill="#C8C8C8" letter-spacing="6">MEDIA</text>
+      </svg>
+      <div style="font-size:10px;letter-spacing:2px;color:var(--silver);text-transform:uppercase;font-family:'Syne',sans-serif;">Primary — Dark Background</div>
+    </div>
+
+    <!-- Light bg -->
+    <div class="logo-card light">
+      <svg class="logo-svg" viewBox="0 0 320 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="40" cy="40" r="34" stroke="#FF4D00" stroke-width="6"/>
+        <circle cx="40" cy="40" r="14" fill="#FF4D00"/>
+        <text x="88" y="52" font-family="'Bebas Neue', sans-serif" font-size="52" fill="#080808" letter-spacing="2">-MAX</text>
+        <text x="88" y="72" font-family="'Syne', sans-serif" font-size="13" font-weight="600" fill="#333333" letter-spacing="6">MEDIA</text>
+      </svg>
+      <div style="font-size:10px;letter-spacing:2px;color:#555;text-transform:uppercase;font-family:'Syne',sans-serif;">Primary — Light Background</div>
+    </div>
+
+    <!-- Orange bg (reversed) -->
+    <div class="logo-card orange-bg">
+      <svg class="logo-svg" viewBox="0 0 320 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="40" cy="40" r="34" stroke="#080808" stroke-width="6"/>
+        <circle cx="40" cy="40" r="14" fill="#080808"/>
+        <text x="88" y="52" font-family="'Bebas Neue', sans-serif" font-size="52" fill="#080808" letter-spacing="2">-MAX</text>
+        <text x="88" y="72" font-family="'Syne', sans-serif" font-size="13" font-weight="600" fill="#080808" letter-spacing="6">MEDIA</text>
+      </svg>
+      <div style="font-size:10px;letter-spacing:2px;color:#080808;text-transform:uppercase;font-family:'Syne',sans-serif;">Reversed — Orange Background</div>
+    </div>
+
+    <!-- Minimal mark only -->
+    <div class="logo-card outline-bg">
+      <svg viewBox="0 0 100 100" width="100" height="100" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="50" cy="50" r="44" stroke="#FF4D00" stroke-width="5"/>
+        <circle cx="50" cy="50" r="18" fill="#FF4D00"/>
+        <text x="50" y="56" text-anchor="middle" font-family="'Bebas Neue', sans-serif" font-size="16" fill="#F5F0EA" letter-spacing="1">OM</text>
+      </svg>
+      <div style="font-size:10px;letter-spacing:2px;color:var(--silver);text-transform:uppercase;font-family:'Syne',sans-serif;">Icon Mark — Standalone</div>
+    </div>
+
+  </div>
+
+  <!-- Logo Construction -->
+  <div style="margin-top:40px; padding:40px; background:var(--card); border:1px solid var(--border);">
+    <div class="type-meta">Logo Construction Rules</div>
+    <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:24px; margin-top:16px;">
+      <div>
+        <div style="font-size:12px;font-family:'Syne',sans-serif;font-weight:700;margin-bottom:6px;">Clear Space</div>
+        <div style="font-size:12px;color:var(--silver);font-weight:300;">Minimum clear space = height of the "O" mark on all sides.</div>
+      </div>
+      <div>
+        <div style="font-size:12px;font-family:'Syne',sans-serif;font-weight:700;margin-bottom:6px;">Minimum Size</div>
+        <div style="font-size:12px;color:var(--silver);font-weight:300;">Full wordmark: 120px wide minimum. Icon mark: 24px minimum.</div>
+      </div>
+      <div>
+        <div style="font-size:12px;font-family:'Syne',sans-serif;font-weight:700;margin-bottom:6px;">Prohibited</div>
+        <div style="font-size:12px;color:var(--silver);font-weight:300;">Do not stretch, recolor, add drop shadows, or alter proportions.</div>
+      </div>
+      <div>
+        <div style="font-size:12px;font-family:'Syne',sans-serif;font-weight:700;margin-bottom:6px;">File Formats</div>
+        <div style="font-size:12px;color:var(--silver);font-weight:300;">SVG (master), PNG@2x (digital), PDF (print).</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- COLORS -->
+<section class="reveal" id="colors">
+  <div class="section-label">Color Palette</div>
+  <h2>BRAND <span>COLORS</span></h2>
+  <div class="colors-grid">
+
+    <div class="color-swatch">
+      <div class="swatch-block" style="background:#FF4D00;" data-hex="#FF4D00">
+        <span style="position:absolute;bottom:12px;right:12px;font-size:10px;letter-spacing:2px;font-family:'Syne',sans-serif;color:rgba(255,255,255,0.6);">#FF4D00</span>
+      </div>
+      <div class="swatch-info">
+        <div class="swatch-name">O-MAX Orange</div>
+        <div class="swatch-hex">#FF4D00 · RGB(255,77,0)</div>
+        <div class="swatch-use">Primary brand · CTAs · Accents</div>
+      </div>
+    </div>
+
+    <div class="color-swatch">
+      <div class="swatch-block" style="background:#080808;" data-hex="#080808">
+        <span style="position:absolute;bottom:12px;right:12px;font-size:10px;letter-spacing:2px;font-family:'Syne',sans-serif;color:rgba(255,255,255,0.3);">#080808</span>
+      </div>
+      <div class="swatch-info">
+        <div class="swatch-name">Void Black</div>
+        <div class="swatch-hex">#080808 · RGB(8,8,8)</div>
+        <div class="swatch-use">Primary background · Base</div>
+      </div>
+    </div>
+
+    <div class="color-swatch">
+      <div class="swatch-block" style="background:#F5F0EA;" data-hex="#F5F0EA">
+        <span style="position:absolute;bottom:12px;right:12px;font-size:10px;letter-spacing:2px;font-family:'Syne',sans-serif;color:rgba(0,0,0,0.4);">#F5F0EA</span>
+      </div>
+      <div class="swatch-info">
+        <div class="swatch-name">Warm White</div>
+        <div class="swatch-hex">#F5F0EA · RGB(245,240,234)</div>
+        <div class="swatch-use">Headlines · Primary text</div>
+      </div>
+    </div>
+
+    <div class="color-swatch">
+      <div class="swatch-block" style="background:#C8C8C8;" data-hex="#C8C8C8">
+        <span style="position:absolute;bottom:12px;right:12px;font-size:10px;letter-spacing:2px;font-family:'Syne',sans-serif;color:rgba(0,0,0,0.5);">#C8C8C8</span>
+      </div>
+      <div class="swatch-info">
+        <div class="swatch-name">Chrome Silver</div>
+        <div class="swatch-hex">#C8C8C8 · RGB(200,200,200)</div>
+        <div class="swatch-use">Body text · Subtext · Captions</div>
+      </div>
+    </div>
+
+    <div class="color-swatch">
+      <div class="swatch-block" style="background:#141414;" data-hex="#141414">
+        <span style="position:absolute;bottom:12px;right:12px;font-size:10px;letter-spacing:2px;font-family:'Syne',sans-serif;color:rgba(255,255,255,0.3);">#141414</span>
+      </div>
+      <div class="swatch-info">
+        <div class="swatch-name">Card Dark</div>
+        <div class="swatch-hex">#141414 · RGB(20,20,20)</div>
+        <div class="swatch-use">Cards · Containers · UI panels</div>
+      </div>
+    </div>
+
+    <div class="color-swatch">
+      <div class="swatch-block" style="background:linear-gradient(135deg,#FF4D00,#FF6B2B,#FF2200);">
+        <span style="position:absolute;bottom:12px;right:12px;font-size:10px;letter-spacing:2px;font-family:'Syne',sans-serif;color:rgba(255,255,255,0.6);">GRADIENT</span>
+      </div>
+      <div class="swatch-info">
+        <div class="swatch-name">Blaze Gradient</div>
+        <div class="swatch-hex">#FF4D00 → #FF6B2B → #FF2200</div>
+        <div class="swatch-use">Hero backgrounds · Special moments</div>
+      </div>
+    </div>
+
+  </div>
+
+  <div style="margin-top:32px; padding:24px 32px; background:var(--card); border:1px solid var(--border); display:flex; gap:32px; flex-wrap:wrap; align-items:center;">
+    <div style="font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--orange);font-family:'Syne',sans-serif;font-weight:600;">Color Usage Ratio</div>
+    <div style="display:flex; gap:0; flex:1; height:20px; min-width:200px;">
+      <div style="flex:6; background:#080808; position:relative;"><span style="position:absolute;bottom:-20px;left:50%;transform:translateX(-50%);font-size:9px;color:var(--silver);white-space:nowrap;">60% Black</span></div>
+      <div style="flex:3; background:#F5F0EA; position:relative;"><span style="position:absolute;bottom:-20px;left:50%;transform:translateX(-50%);font-size:9px;color:var(--silver);white-space:nowrap;">30% White</span></div>
+      <div style="flex:1; background:#FF4D00; position:relative;"><span style="position:absolute;bottom:-20px;left:50%;transform:translateX(-50%);font-size:9px;color:var(--orange);white-space:nowrap;">10% Orange</span></div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- TYPOGRAPHY -->
+<section class="reveal" id="typography">
+  <div class="section-label">Typography System</div>
+  <h2>TYPE <span>HIERARCHY</span></h2>
+
+  <div class="type-sample">
+    <div class="type-meta">Display / Hero — Bebas Neue</div>
+    <div class="t-display">BUILD YOUR LEGACY<br><span style="color:var(--orange);">NOT JUST A BRAND</span></div>
+  </div>
+
+  <div class="type-sample">
+    <div class="type-meta">Heading — Syne 800</div>
+    <div class="t-heading">Founders Who Lead the Conversation</div>
+  </div>
+
+  <div class="type-sample">
+    <div class="type-meta">Subheading — Syne 600</div>
+    <div class="t-subheading">Personal branding that builds real credibility, not just followers.</div>
+  </div>
+
+  <div class="type-sample">
+    <div class="type-meta">Body — DM Sans 300</div>
+    <div class="t-body">O-MAX Media partners with founders and business leaders to craft a strategic online presence. From content strategy to platform execution, we transform your expertise into authority that attracts opportunities, investors, and talent — consistently and authentically.</div>
+  </div>
+
+  <div class="type-sample">
+    <div class="type-meta">Label / Caption — Syne 600 Uppercase</div>
+    <div class="t-label">Personal Branding · Founder Marketing · Content Strategy</div>
+  </div>
+
+  <div style="margin-top:24px; display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:16px;">
+    <div style="padding:24px;background:var(--card);border:1px solid var(--border);">
+      <div style="font-family:'Syne',sans-serif;font-weight:700;margin-bottom:8px;font-size:13px;">Bebas Neue</div>
+      <div style="font-size:11px;color:var(--silver);">Display only. All-caps. Headlines, hero text, large callouts. Never body copy.</div>
+    </div>
+    <div style="padding:24px;background:var(--card);border:1px solid var(--border);">
+      <div style="font-family:'Syne',sans-serif;font-weight:700;margin-bottom:8px;font-size:13px;">Syne</div>
+      <div style="font-size:11px;color:var(--silver);">UI elements, headings, labels, navigation. Weight 600–800. The workhorse font.</div>
+    </div>
+    <div style="padding:24px;background:var(--card);border:1px solid var(--border);">
+      <div style="font-family:'Syne',sans-serif;font-weight:700;margin-bottom:8px;font-size:13px;">DM Sans</div>
+      <div style="font-size:11px;color:var(--silver);">Body copy, captions, long-form text. Weight 300–400. Clean and readable.</div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- BRAND VOICE -->
+<section class="reveal" id="voice">
+  <div class="section-label">Brand Voice & Personality</div>
+  <h2>WHO WE <span>SOUND LIKE</span></h2>
+  <div class="voice-grid">
+    <div class="voice-card" data-num="01">
+      <div class="voice-title"><span>Bold</span> & Direct</div>
+      <div class="voice-desc">We don't hedge. We don't soften. We speak with conviction — because founders who want to be taken seriously can't afford to be vague. Every word earns its place.</div>
+      <div class="voice-tag">Tone Pillar 01</div>
+    </div>
+    <div class="voice-card" data-num="02">
+      <div class="voice-title"><span>Strategic</span> & Sharp</div>
+      <div class="voice-desc">Every post, caption, and campaign is rooted in positioning strategy. We don't just create content — we engineer perception. Data-informed. Audience-obsessed.</div>
+      <div class="voice-tag">Tone Pillar 02</div>
+    </div>
+    <div class="voice-card" data-num="03">
+      <div class="voice-title"><span>Credible</span> & Grounded</div>
+      <div class="voice-desc">We build authority through authenticity. No hype, no empty promises. Real stories, real expertise, real results. We help founders sound like the expert they already are.</div>
+      <div class="voice-tag">Tone Pillar 03</div>
+    </div>
+    <div class="voice-card" data-num="04">
+      <div class="voice-title"><span>Ambitious</span> & Forward</div>
+      <div class="voice-desc">We think in trajectories, not posts. Where is this founder going? What does the world need to believe about them 6 months from now? We build toward that future relentlessly.</div>
+      <div class="voice-tag">Tone Pillar 04</div>
+    </div>
+  </div>
+
+  <div style="margin-top:32px; display:grid; grid-template-columns:1fr 1fr; gap:24px;">
+    <div style="padding:28px;background:var(--card);border:1px solid var(--border);">
+      <div style="font-size:11px;letter-spacing:3px;color:var(--orange);text-transform:uppercase;font-family:'Syne',sans-serif;margin-bottom:16px;">✓ We Say</div>
+      <ul style="list-style:none;display:flex;flex-direction:column;gap:10px;">
+        <li style="font-size:13px;color:var(--silver);">→ "Build authority that compounds."</li>
+        <li style="font-size:13px;color:var(--silver);">→ "Your story is your strategy."</li>
+        <li style="font-size:13px;color:var(--silver);">→ "Credibility is the new currency."</li>
+        <li style="font-size:13px;color:var(--silver);">→ "Show up. Stand out. Scale."</li>
+      </ul>
+    </div>
+    <div style="padding:28px;background:var(--card);border:1px solid rgba(100,0,0,0.3);">
+      <div style="font-size:11px;letter-spacing:3px;color:#ff4444;text-transform:uppercase;font-family:'Syne',sans-serif;margin-bottom:16px;">✗ We Don't Say</div>
+      <ul style="list-style:none;display:flex;flex-direction:column;gap:10px;">
+        <li style="font-size:13px;color:var(--silver);">→ "Go viral with our tricks!"</li>
+        <li style="font-size:13px;color:var(--silver);">→ "Guaranteed followers fast."</li>
+        <li style="font-size:13px;color:var(--silver);">→ "Social media hacks."</li>
+        <li style="font-size:13px;color:var(--silver);">→ "Fake it till you make it."</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- TAGLINES -->
+<section class="reveal" id="taglines">
+  <div class="section-label">Taglines & Messaging</div>
+  <h2>THE <span>WORDS WE OWN</span></h2>
+
+  <div class="tagline-main">OWN YOUR NARRATIVE. AMPLIFY YOUR PRESENCE.</div>
+
+  <div style="margin-top:24px;" class="tagline-list">
+    <div class="tagline-item">Be seen. Be trusted. Be <span>chosen.</span></div>
+    <div class="tagline-item">The <span>signal</span> in a world of noise.</div>
+    <div class="tagline-item">Your expertise, <span>maximized.</span></div>
+    <div class="tagline-item">Where founders become <span>thought leaders.</span></div>
+    <div class="tagline-item">From <span>builder</span> to authority — we handle the narrative.</div>
+  </div>
+
+  <div style="margin-top:48px; padding:40px; background:linear-gradient(135deg,rgba(255,77,0,0.08),transparent); border:1px solid var(--border);">
+    <div style="font-size:11px;letter-spacing:3px;color:var(--orange);text-transform:uppercase;font-family:'Syne',sans-serif;margin-bottom:16px;">Mission Statement</div>
+    <p style="font-size:20px;line-height:1.7;color:var(--white);font-family:'Syne',sans-serif;font-weight:600;">
+      "O-MAX Media exists to transform founder expertise into undeniable digital authority — giving India's builders the personal brand they deserve, and the credibility that opens every door."
+    </p>
+    <div style="margin-top:16px;font-size:12px;color:var(--silver);font-weight:300;">
+      A World Tech Innovations Company · Vijayawada, Andhra Pradesh
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- SOCIAL TEMPLATES -->
+<section class="reveal" id="social">
+  <div class="section-label">Social Media Templates</div>
+  <h2>CONTENT <span>SYSTEM</span></h2>
+  <div class="social-grid">
+
+    <div class="social-post">
+      <div class="social-post-bg orange"></div>
+      <div class="social-post-accent"></div>
+      <div class="social-post-watermark">O-MAX</div>
+      <div class="social-post-content">
+        <div class="sp-eyebrow">Founder Insight</div>
+        <div class="sp-headline">Your<br>Brand Is<br>Speaking.<br><span style="color:rgba(255,255,255,0.5);">Are You?</span></div>
+        <div class="sp-logo">
+          <div class="sp-logo-dot"></div>
+          <div class="sp-logo-text">O-MAX MEDIA</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="social-post">
+      <div class="social-post-bg dark"></div>
+      <div class="social-post-accent"></div>
+      <div class="social-post-watermark">O-MAX</div>
+      <div class="social-post-content">
+        <div class="sp-eyebrow">Strategy Thread</div>
+        <div class="sp-headline">3 Reasons<br>Founders<br>Stay<br><span style="color:var(--orange);">Invisible</span></div>
+        <div class="sp-body">And how the smartest ones fix it in 90 days.</div>
+        <div class="sp-logo">
+          <div class="sp-logo-dot"></div>
+          <div class="sp-logo-text">O-MAX MEDIA</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="social-post">
+      <div class="social-post-bg" style="background:linear-gradient(180deg,#0a0a0a,#1a0800);"></div>
+      <div class="social-post-accent"></div>
+      <div class="social-post-watermark">O-MAX</div>
+      <div class="social-post-content">
+        <div class="sp-eyebrow">Credibility = Growth</div>
+        <div class="sp-headline">People<br>Don't Buy<br>Products.<br><span style="color:var(--orange);">They Buy<br>Founders.</span></div>
+        <div class="sp-logo">
+          <div class="sp-logo-dot"></div>
+          <div class="sp-logo-text">O-MAX MEDIA</div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <div style="margin-top:32px; padding:24px 32px; background:var(--card); border:1px solid var(--border);">
+    <div class="type-meta">Content Pillars</div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:16px;margin-top:16px;">
+      <div style="font-size:12px;color:var(--silver);"><strong style="color:var(--white);display:block;margin-bottom:4px;">Authority</strong>Thought leadership, insights, expertise-driven posts</div>
+      <div style="font-size:12px;color:var(--silver);"><strong style="color:var(--white);display:block;margin-bottom:4px;">Story</strong>Founder journey, behind-the-scenes, milestones</div>
+      <div style="font-size:12px;color:var(--silver);"><strong style="color:var(--white);display:block;margin-bottom:4px;">Value</strong>Tips, frameworks, educational carousels</div>
+      <div style="font-size:12px;color:var(--silver);"><strong style="color:var(--white);display:block;margin-bottom:4px;">Social Proof</strong>Results, testimonials, case studies</div>
+      <div style="font-size:12px;color:var(--silver);"><strong style="color:var(--white);display:block;margin-bottom:4px;">Culture</strong>Team, values, company behind the founder</div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- PARENT BRAND CONNECTION -->
+<section class="reveal" id="parent">
+  <div class="section-label">Brand Architecture</div>
+  <h2>THE <span>WTi ECOSYSTEM</span></h2>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:32px;">
+    <div style="padding:40px;background:var(--card);border:1px solid var(--border);">
+      <div style="font-size:10px;letter-spacing:3px;color:var(--silver);text-transform:uppercase;font-family:'Syne',sans-serif;margin-bottom:20px;">Parent Company</div>
+      <div style="font-family:'Bebas Neue';font-size:48px;line-height:1;letter-spacing:2px;">WORLD TECH<br>INNOVATIONS</div>
+      <div style="font-size:11px;letter-spacing:3px;color:var(--silver);text-transform:uppercase;font-family:'Syne',sans-serif;margin-top:8px;">WTi · Vijayawada, AP</div>
+      <div style="height:1px;background:var(--border);margin:24px 0;"></div>
+      <div style="font-size:13px;color:var(--silver);line-height:1.7;font-weight:300;">App & Web Development · Software Engineering · R&D Consulting · Tech Infrastructure for Startups & SMEs</div>
+    </div>
+    <div style="padding:40px;background:linear-gradient(135deg,rgba(255,77,0,0.08),var(--card));border:1px solid var(--orange);position:relative;">
+      <div style="position:absolute;top:-1px;left:0;right:0;height:2px;background:var(--orange);"></div>
+      <div style="font-size:10px;letter-spacing:3px;color:var(--orange);text-transform:uppercase;font-family:'Syne',sans-serif;margin-bottom:20px;">Brand Unit</div>
+      <div style="font-family:'Bebas Neue';font-size:48px;line-height:1;letter-spacing:2px;color:var(--orange);">O-MAX<br>MEDIA</div>
+      <div style="font-size:11px;letter-spacing:3px;color:var(--silver);text-transform:uppercase;font-family:'Syne',sans-serif;margin-top:8px;">A WTi Company</div>
+      <div style="height:1px;background:var(--border);margin:24px 0;"></div>
+      <div style="font-size:13px;color:var(--silver);line-height:1.7;font-weight:300;">Personal Branding · Social Media Marketing · Founder Credibility · Content Strategy · Digital Authority Building</div>
+    </div>
+  </div>
+  <div style="margin-top:24px;padding:24px 32px;background:var(--card);border:1px solid var(--border);display:flex;align-items:center;gap:24px;flex-wrap:wrap;">
+    <div style="font-size:12px;color:var(--silver);font-weight:300;">The synergy: <strong style="color:var(--white);">WTi builds your product.</strong> <strong style="color:var(--orange);">O-MAX builds your reputation.</strong> Together, you become unstoppable.</div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- IMPROVED PROMPT -->
+<section class="reveal" id="prompt">
+  <div class="section-label">10× Improved Brief</div>
+  <h2>REFINED <span>AGENCY BRIEF</span></h2>
+  <div style="padding:40px;background:var(--card);border:1px solid var(--border);border-left:4px solid var(--orange);">
+    <div style="font-size:10px;letter-spacing:3px;color:var(--orange);text-transform:uppercase;font-family:'Syne',sans-serif;margin-bottom:24px;">Use this brief for designers, developers, copywriters & AI tools</div>
+    <div style="font-size:14px;line-height:2;color:var(--silver);font-weight:300;">
+      <strong style="color:var(--white);">Agency Name:</strong> O-MAX Media<br>
+      <strong style="color:var(--white);">Type:</strong> Personal Branding & Social Media Marketing Agency<br>
+      <strong style="color:var(--white);">Parent Company:</strong> World Tech Innovations (WTi) — Vijayawada, Andhra Pradesh<br>
+      <strong style="color:var(--white);">Target Client:</strong> Startup founders, SME owners, and business leaders (primarily India-based) who want to build a credible, authoritative personal brand on LinkedIn, Instagram, and YouTube.<br>
+      <strong style="color:var(--white);">Core Problem We Solve:</strong> Most founders are invisible online despite deep expertise. O-MAX turns that expertise into a commanding digital presence that attracts opportunities, investors, talent, and media.<br>
+      <strong style="color:var(--white);">Differentiator:</strong> Unlike generic social media agencies, O-MAX is backed by WTi's deep tech R&D background — we understand the business behind the founder, which makes our branding strategy more credible, targeted, and ROI-driven.<br>
+      <strong style="color:var(--white);">Brand Personality:</strong> Bold, strategic, ambitious, grounded. Feels premium but not corporate. Sharp but not arrogant. Think Gary Vee's energy meets McKinsey's precision.<br>
+      <strong style="color:var(--white);">Visual Identity Brief:</strong> Dark-dominant (near-black), O-MAX Orange (#FF4D00) as the power accent, warm white for text. Typography: Bebas Neue for display, Syne for UI, DM Sans for body. Aesthetic: editorial, bold, modern, ambitious — not playful or pastel.<br>
+      <strong style="color:var(--white);">Primary Tagline:</strong> "Own Your Narrative. Amplify Your Presence."<br>
+      <strong style="color:var(--white);">Services:</strong> Founder personal branding strategy, LinkedIn content system, Instagram reels & carousels, thought leadership articles, brand voice development, content calendar management, audience growth frameworks.<br>
+      <strong style="color:var(--white);">Tone of Voice:</strong> Direct, confident, strategic. No hype. No fluff. Speaks to ambitious founders who've already built something and want the world to know it.
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- FOOTER -->
+<footer>
+  <div>
+    <div class="footer-brand">O-MAX MEDIA</div>
+    <div class="footer-sub">Own Your Narrative. Amplify Your Presence.</div>
+    <div class="footer-parent" style="margin-top:8px;">A World Tech Innovations Company · Vijayawada, AP</div>
+  </div>
+  <div style="text-align:right;">
+    <div class="footer-meta">Brand Identity Kit v1.0</div>
+    <div class="footer-meta" style="margin-top:4px;">© 2025 World Tech Innovations · All rights reserved</div>
+    <div class="footer-meta" style="margin-top:4px;">omax.media · wtinnovations.in</div>
+  </div>
+</footer>
+
+<script>
+  // Scroll reveal
+  const reveals = document.querySelectorAll('.reveal');
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if(e.isIntersecting) { e.target.classList.add('visible'); } });
+  }, { threshold: 0.1 });
+  reveals.forEach(r => io.observe(r));
+</script>
+
+</body>
+</html>
